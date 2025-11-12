@@ -1,0 +1,11 @@
+25-11-12.16:01:29.271 [main            ] INFO  Application            - Starting Application using Java 11.0.15 on SuperD-R7k with PID 24380 (D:\desktop\Javaing\hdhl\hdhl-web\target\classes started by SuperD in D:\desktop\Javaing\hdhl)
+25-11-12.16:01:29.275 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+25-11-12.16:01:30.136 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port(s): 8081 (http)
+25-11-12.16:01:30.146 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8081"]
+25-11-12.16:01:30.147 [main            ] INFO  StandardService        - Starting service [Tomcat]
+25-11-12.16:01:30.148 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/9.0.68]
+25-11-12.16:01:30.283 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+25-11-12.16:01:30.283 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 951 ms
+25-11-12.16:01:30.606 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8081"]
+25-11-12.16:01:30.627 [main            ] INFO  TomcatWebServer        - Tomcat started on port(s): 8081 (http) with context path ''
+25-11-12.16:01:30.639 [main            ] INFO  Application            - Started Application in 2.052 seconds (JVM running for 4.588)
