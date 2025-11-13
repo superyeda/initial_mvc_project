@@ -4,7 +4,6 @@
 
     <resultMap id="userMap" type="com.hdhl.domain.po.User">
         <id column="user_id" property="userId"/>
-
         <result column="user_name" property="userName"/>
         <result column="pass_word" property="passWord"/>
         <result column="salt" property="salt"/>
@@ -22,4 +21,100 @@
         <result column="del_flg" property="delFlg"/>
     </resultMap>
 
+    <insert id="insert" parameterType="com.hdhl.domain.po.User">
+        INSERT INTO user (
+            user_id,user_name, pass_word, salt, dept_id, role_id, real_name,
+            sex, age, phone_num, state, create_by, create_time, update_time, del_flg
+        )
+        VALUES (#{userId},#{userName},#{passWord},#{salt},#{deptId},#{roleId},#{realName},
+                #{sex},#{age},#{phoneNum},#{state},#{createBy},#{createTime},#{updateTime},#{delFlg}
+               )
+    </insert>
+    <update id="logicDelUser">
+        UPDATE user
+        SET
+            del_flg = 1, update_time = #{updateTime}
+        WHERE
+            user_id = #{userId} AND del_flg = 0
+    </update>
+    <update id="updateUser">
+        UPDATE user
+        <set>
+            <if test="userName != null and userName != ''">
+                user_name = #{userName},
+            </if>
+            <if test="passWord != null and passWord != ''">
+                pass_word = #{passWord},
+            </if>
+            <if test="salt != null and salt != ''">
+                salt = #{salt},
+            </if>
+            <if test="deptId != null">
+                dept_id = #{deptId},
+            </if>
+            <if test="roleId != null">
+                role_id = #{roleId},
+            </if>
+            <if test="realName != null and realName != ''">
+                real_name = #{realName},
+            </if>
+            <if test="sex != null">
+                sex = #{sex},
+            </if>
+            <if test="age != null">
+                age = #{age},
+            </if>
+            <if test="phoneNum != null and phoneNum != ''">
+                phone_num = #{phoneNum},
+            </if>
+            <if test="state != null">
+                state = #{state},
+            </if>
+            update_time = #{updateTime}
+        </set>
+        WHERE
+        user_id = #{userId}
+        AND del_flg = 0  </update>
+    <select id="selectUserList" resultMap="userMap">
+        SELECT
+        user_id, user_name, real_name, sex, age, phone_num, state,
+        dept_id, role_id, create_time, update_time
+        FROM
+        user
+        <where>
+            del_flg = 0
+            <if test="userName != null and userName != ''">
+                AND user_name LIKE CONCAT('%', #{userName}, '%')
+            </if>
+            <if test="realName != null and realName != ''">
+                AND real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
+            <if test="phoneNum != null and phoneNum != ''">
+                AND phone_num LIKE CONCAT('%', #{phoneNum}, '%')
+            </if>
+            <if test="deptId != null">
+                AND dept_id = #{deptId}
+            </if>
+            <if test="roleId != null">
+                AND role_id = #{roleId}
+            </if>
+            <if test="state != null">
+                AND state = #{state}
+            </if>
+            <if test="beginTime != null and endTime != null">
+                AND create_time BETWEEN #{beginTime} AND #{endTime}
+            </if>
+        </where>
+
+        ORDER BY
+        <if test="orderBy != null and orderBy != ''">
+            ${orderBy}
+            <if test="isAsc != null and isAsc != ''">
+                ${isAsc}
+            </if>
+        </if>
+        <if test="orderBy == null or orderBy == ''">
+            create_time DESC
+        </if>
+    </select>
 </mapper>
